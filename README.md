@@ -9,4 +9,5 @@ fique de olho ;)
 
 aproveite ^-^
 
+**75% feito por IA 25% feito por mim**
 
