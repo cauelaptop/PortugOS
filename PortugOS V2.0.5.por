@@ -38,7 +38,6 @@ programa
   cadeia redes_disponiveis[4] = {"PortugOS_Net", "Gato_Net", "Fibra_Rapida", "Cafe_Free"}
   cadeia senhas_wifi[4] = {"portugaSO12345", "SrBolasdePelo6767", "velocidade1239002veloz", ""}
   
-
   // --- BANCO DE DADOS DE JOGOS E CHEATS ---
   cadeia forca_palavras[20] = {
       "COMPUTADOR", "PORTUGOL", "PROGRAMADOR", "TECLADO", "ALGORITMO",
@@ -60,57 +59,57 @@ programa
   cadeia vsc_var_valores[50]
   inteiro vsc_total_vars = 0
   
-// --- SISTEMA DE LEMBRETES DO CALENDÁRIO ---
+  // --- SISTEMA DE LEMBRETES DO CALENDÁRIO ---
   cadeia lembretes_textos[20]
   inteiro lembretes_dias[20]
   inteiro lembretes_meses[20]
   inteiro total_lembretes = 0
 
-funcao logico tela_boot()
-{
-  inteiro opcao_boot
+  // --- SISTEMA BANCÁRIO VIRTUAL (TURBINADO) ---
+  real saldo_banco[10] = {5000.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0}
 
-  enquanto (verdadeiro)
+  funcao logico tela_boot()
   {
-    limpa()
-    escreva("====================================\n")
-    escreva("         BIOS - PortugOS            \n")
-    escreva("====================================\n\n")
-    escreva(" [1] Iniciar PortugOS normalmente\n")
-    escreva(" [2] Desligar o sistema\n\n")
-    escreva("Escolha uma opção: ")
-    leia(opcao_boot)
+    inteiro opcao_boot
 
-    se (opcao_boot == 1)
+    enquanto (verdadeiro)
     {
-      escreva("\nCarregando componentes...\n")
-      u.aguarde(1500) // Efeito de carregamento
-      retorne verdadeiro // Sinaliza para ir ao login
+      limpa()
+      escreva("====================================\n")
+      escreva("         BIOS - PortugOS            \n")
+      escreva("====================================\n\n")
+      escreva(" [1] Iniciar PortugOS normalmente\n")
+      escreva(" [2] Desligar o sistema\n\n")
+      escreva("Escolha uma opção: ")
+      leia(opcao_boot)
+
+      se (opcao_boot == 1)
+      {
+        escreva("\nCarregando componentes...\n")
+        u.aguarde(1500)
+        retorne verdadeiro
+      }
+      senao se (opcao_boot == 2)
+      {
+        escreva("\nDesligando a máquina...\n")
+        u.aguarde(1000)
+        retorne falso
+      }
+      senao
+      {
+        escreva("\nOpção inválida!\n")
+        u.aguarde(1000)
+      }
     }
-    senao se (opcao_boot == 2)
-    {
-      escreva("\nDesligando a máquina...\n")
-      u.aguarde(1000)
-      retorne falso // Sinaliza para encerrar
-    }
-    senao
-    {
-      escreva("\nOpção inválida!\n")
-      u.aguarde(1000)
-    }
+    retorne falso
   }
-  retorne falso
-}
   
   funcao inicio()
   {
-    // 1. Chama o menu de boot primeiro
     logico iniciar_sistema = tela_boot()
 
-    // 2. Verifica se o usuário apertou 1 (iniciar_sistema será verdadeiro)
     se (iniciar_sistema == verdadeiro)
     {
-      // --- SEU SISTEMA OPERACIONAL COMEÇA AQUI ---
       carregar_banco_quiz() 
 
       inteiro status_sistema = 1 
@@ -145,16 +144,50 @@ funcao logico tela_boot()
           status_sistema = 0 
         }
       }
-      // --- FIM DO SEU SISTEMA OPERACIONAL ---
     }
     senao
     {
-      // Cai aqui se apertar 2 na tela de boot
       escreva("\nOperação cancelada pelo usuário na BIOS.\n")
     }
     
     escreva("\n[ PortugOS Desligado ]\n")
   }
+
+  funcao carregar_banco_quiz()
+  {
+    quiz_perguntas[0] = "O que significa HTML?"
+    quiz_opcoes[0][0] = "1. HyperText Markup Language"
+    quiz_opcoes[0][1] = "2. HighText Machine Language"
+    quiz_opcoes[0][2] = "3. Hyperlink Text Mode Logic"
+    quiz_gabarito[0] = 1
+
+    quiz_perguntas[1] = "Qual é o processador principal do computador?"
+    quiz_opcoes[1][0] = "1. Memória RAM"
+    quiz_opcoes[1][1] = "2. CPU"
+    quiz_opcoes[1][2] = "3. Placa de Vídeo"
+    quiz_gabarito[1] = 2
+
+    quiz_perguntas[2] = "Qual estrutura repete instruções em Portugol?"
+    quiz_opcoes[2][0] = "1. escolha / caso"
+    quiz_opcoes[2][1] = "2. se / senao"
+    quiz_opcoes[2][2] = "3. enquanto / para"
+    quiz_gabarito[2] = 3
+
+    quiz_perguntas[3] = "Qual tipo de dado armazena números decimais?"
+    quiz_opcoes[3][0] = "1. real"
+    quiz_opcoes[3][1] = "2. inteiro"
+    quiz_opcoes[3][2] = "3. logico"
+    quiz_gabarito[3] = 1
+
+    quiz_perguntas[4] = "O que faz a função limpa()?"
+    quiz_opcoes[4][0] = "1. Apaga variáveis"
+    quiz_opcoes[4][1] = "2. Limpa a tela do console"
+    quiz_opcoes[4][2] = "3. Desliga o sistema"
+    quiz_gabarito[4] = 2
+
+    total_bd_quiz = 5
+  }
+
   funcao inteiro obter_indice_usuario(cadeia nome)
   {
     para (inteiro i = 0; i < total_usuarios; i++)
@@ -195,7 +228,7 @@ funcao logico tela_boot()
       se (sucesso_login)
       {
         escreva("\nAutenticando...")
-        u.aguarde(5000)
+        u.aguarde(1500)
         limpa()
         retorne verdadeiro
       }
@@ -209,14 +242,12 @@ funcao logico tela_boot()
     retorne falso
   }
 
-  
-
   funcao inteiro executar_terminal()
   {
     cadeia comando = ""
     cadeia cmd_upper = ""
     
-    escreva("PortugOS [Versão 2.0.1 - Sistema Operacional Avançado dentro do Portugol Webstudio]\n")
+    escreva("PortugOS [Versão 2.5.0 - Sistema Operacional Turbinado dentro do Portugol]\n")
     escreva("====================================================================================== \n")
     escreva("Olá, ", usuario_logado, "! Pronto para comandos.\n\n") 
 
@@ -302,7 +333,6 @@ funcao logico tela_boot()
           escreva("\n[ERRO] Rede não identificada ou fora de alcance.\n\n")
         }
       }
-      
       senao se (txt.posicao_texto("CRACK DEATH USER:", cmd_upper, 0) == 0)
       {
         logico achou_user_alvo = falso
@@ -405,7 +435,6 @@ funcao logico tela_boot()
           escreva("\n[ERRO] Usuário alvo não encontrado no sistema. Tem certeza do nome?\n\n")
         }
       }
-
       senao se (txt.posicao_texto("CHEAT GAME", cmd_upper, 0) >= 0)
       {
         se (txt.posicao_texto("FORCA", cmd_upper, 0) >= 0) {
@@ -431,13 +460,22 @@ funcao logico tela_boot()
         escreva("\n[GOD MODE] Modificação no Kernel bem-sucedida.\n")
         escreva("Todos os usuários registrados agora possuem privilégios de ADMINISTRADOR!\n\n")
       }
+      senao se (cmd_upper == "MATRIX")
+      {
+        limpa()
+        para (inteiro i = 0; i < 150; i++) {
+          escreva(u.sorteia(0, 1), " ", u.sorteia(0, 1), " ", u.sorteia(0, 1), " ", u.sorteia(0, 1), " ", u.sorteia(0, 1), " ")
+          u.aguarde(10)
+        }
+        escreva("\n\nWake up, ", usuario_logado, "...\nThe Matrix has you.\n\n")
+      }
       senao se (txt.posicao_texto("HELP", cmd_upper, 0) == 0 ou txt.posicao_texto("AJUDA", cmd_upper, 0) == 0)
       {
         se (txt.posicao_texto("APPS", cmd_upper, 0) > 0 ou txt.posicao_texto("APLICATIVOS", cmd_upper, 0) > 0) {
-          escreva("\n[HELP: APPS]\n- Use para abrir programas de produtividade.\n- Ferramentas: Arquivos, PortuZIP, Calculadora, Agenda, Cofre, Cronômetro, Gráficos e Visual Shido Codes.\n\n")
+          escreva("\n[HELP: APPS]\n- Use para abrir programas de produtividade.\n- Ferramentas: Arquivos, PortuZIP, Calculadora, Agenda, Cofre, Cronômetro, Gráficos, Visual Shido Codes, Calendário, Banco e Player de Música.\n\n")
         }
         senao se (txt.posicao_texto("JOGOS", cmd_upper, 0) > 0) {
-          escreva("\n[HELP: JOGOS]\n- Centro de entretenimento do PortugOS.\n- Possui Forca, Jogo da Velha, Par ou Ímpar e um Quiz de TI.\n\n")
+          escreva("\n[HELP: JOGOS]\n- Centro de entretenimento do PortugOS.\n- Possui Forca, Jogo da Velha, Par ou Ímpar, Adivinhação e um Quiz de TI.\n\n")
         }
         senao se (txt.posicao_texto("CONFIG", cmd_upper, 0) > 0) {
           escreva("\n[HELP: CONFIGURAÇÕES]\n- Central de controle. Permite mudar nome/senha e contas.\n\n")
@@ -446,71 +484,82 @@ funcao logico tela_boot()
           escreva("\n[HELP: WIFI]\n- Conecta o SO à internet.\n\n")
         }
         senao {
-          escreva("\n[HELP GERAL]\nComandos básicos: VER, CLEAR, DIR, APPS, JOGOS, CONFIG, CREDITOS, LOGOUT, REINICIAR, SAIR.\n")
+          escreva("\n[HELP GERAL]\nComandos básicos: VER, CLEAR, DIR, APPS, JOGOS, CONFIG, CREDITOS, LOGOUT, REINICIAR, SAIR, MATRIX.\n")
           escreva("Para ajuda detalhada, digite: HELP APPS, HELP JOGOS, HELP CONFIG, HELP WIFI\n\n")
         }
       }
       senao
       {
-        escolha(cmd_upper)
-        {
-          caso "BATATA":
-            escreva("\n====================================\n")
-            escreva("Oh, doce batata de casca dourada,\n")
-            escreva("És a raiz que mais amo, minha eterna namorada.\n")
-            escreva("Seja frita, assada ou em um suave purê,\n")
-            escreva("Meu sistema operacional só funciona com você.\n")
-            escreva("Neste terminal frio, de zeros e um,\n")
-            escreva("Você é meu carboidrato, não há outro comum.\n")
-            escreva("Aceite, minha batata, esta humilde canção,\n")
-            escreva("Pois você hackeou o meu coração!\n")
-            escreva("====================================\n\n")
-            pare
-          caso "VER": escreva("PortugOS Versão 2.0.1 - Núcleo Portugol\n\n") pare
-          caso "CLEAR":
-          caso "LIMPAR": limpa() pare
-          caso "DIR":
-            escreva(" Listando C:\\USUARIOS\\", txt.caixa_alta(usuario_logado), "\\\n")
-            escreva(" [SISTEMA]     <DIR>\n")
-            para (inteiro i = 0; i < total_arquivos; i++) {
-              se (donos_arquivos[i] == usuario_logado) {
-                 se (eh_zip[i]) {
-                    escreva(" ", txt.caixa_alta(nomes_arquivos[i]), ".ZIP     [ARQUIVO COMPACTADO]\n")
-                 } senao {
-                    escreva(" ", txt.caixa_alta(nomes_arquivos[i]), ".TXT     ", txt.numero_caracteres(conteudos_arquivos[i]), " bytes\n")
-                 }
-              }
+        se (cmd_upper == "BATATA") {
+          escreva("\n====================================\n")
+          escreva("Oh, doce batata de casca dourada,\n")
+          escreva("És a raiz que mais amo, minha eterna namorada.\n")
+          escreva("Seja frita, assada ou em um suave purê,\n")
+          escreva("Meu sistema operacional só funciona com você.\n")
+          escreva("Neste terminal frio, de zeros e um,\n")
+          escreva("Você é meu carboidrato, não há outro comum.\n")
+          escreva("Aceite, minha batata, esta humilde canção,\n")
+          escreva("Pois você hackeou o meu coração!\n")
+          escreva("====================================\n\n")
+        }
+        senao se (cmd_upper == "VER") { 
+          escreva("PortugOS Versão 2.5.0 - Núcleo Portugol\n\n") 
+        }
+        senao se (cmd_upper == "CLEAR" ou cmd_upper == "LIMPAR") { 
+          limpa() 
+        }
+        senao se (cmd_upper == "DIR") {
+          escreva(" Listando C:\\USUARIOS\\", txt.caixa_alta(usuario_logado), "\\\n")
+          escreva(" [SISTEMA]     <DIR>\n")
+          para (inteiro i = 0; i < total_arquivos; i++) {
+            se (donos_arquivos[i] == usuario_logado) {
+               se (eh_zip[i]) {
+                  escreva(" ", txt.caixa_alta(nomes_arquivos[i]), ".ZIP     [ARQUIVO COMPACTADO]\n")
+               } senao {
+                  escreva(" ", txt.caixa_alta(nomes_arquivos[i]), ".TXT     ", txt.numero_caracteres(conteudos_arquivos[i]), " bytes\n")
+               }
             }
-            escreva("\n") pare
-          caso "APP":
-          caso "APPS":
-          caso "APLICATIVOS":
-            abrir_aplicativos() escreva("Você fechou os aplicativos.\n\n") pare
-          caso "JOGO":
-          caso "JOGOS":
-            abrir_jogos() escreva("Você saiu do Fliperama PortugOS.\n\n") pare
-          caso "CONFIGURACOES":
-          caso "CONFIGURAÇÕES":
-          caso "CONFIG":
-            inteiro acao_config = abrir_configuracoes()
-            se (acao_config == 1) { retorne 1 }
-            senao se (acao_config == 2) { retorne 2 }
-            senao { escreva("Você voltou ao terminal principal.\n\n") } pare
-          caso "CREDITOS":
-          caso "CRÉDITOS":
-            escreva("\n====================================\n        CRÉDITOS DO SISTEMA         \n====================================\n Desenvolvedor e Criador: Cauê Shishido\n Assistente de IA: Gemini\n====================================\n\n") pare
-          caso "LOGOUT":
-            escreva("Encerrando a sessão de '", usuario_logado, "'...\n") u.aguarde(1000) retorne 1 
-          caso "REINICIAR":
-            escreva("Preparando para reiniciar o sistema...\n") u.aguarde(1000) retorne 2
-          caso "SAIR":
-          caso "DESLIGAR":
-            escreva("Desligando o PortugOS...\n") u.aguarde(1000) limpa() retorne 0 
-          caso contrario:
-            se (cmd_upper != "") {
-              escreva("Comando '", cmd_upper, "' desconhecido.\n")
-              escreva("Tente: HELP, APPS, JOGOS, CONFIG, DIR, CLEAR, CREDITOS, LOGOUT, REINICIAR ou DESLIGAR.\n\n")
-            }
+          }
+          escreva("\n") 
+        }
+        senao se (cmd_upper == "APP" ou cmd_upper == "APPS" ou cmd_upper == "APLICATIVOS") {
+          abrir_aplicativos() 
+          escreva("Você fechou os aplicativos.\n\n") 
+        }
+        senao se (cmd_upper == "JOGO" ou cmd_upper == "JOGOS") {
+          abrir_jogos() 
+          escreva("Você saiu do Fliperama PortugOS.\n\n") 
+        }
+        senao se (cmd_upper == "CONFIGURACOES" ou cmd_upper == "CONFIGURAÇÕES" ou cmd_upper == "CONFIG") {
+          inteiro acao_config = abrir_configuracoes()
+          se (acao_config == 1) { retorne 1 }
+          senao se (acao_config == 2) { retorne 2 }
+          senao { escreva("Você voltou ao terminal principal.\n\n") } 
+        }
+        senao se (cmd_upper == "CREDITOS" ou cmd_upper == "CRÉDITOS") {
+          escreva("\n====================================\n        CRÉDITOS DO SISTEMA         \n====================================\n Desenvolvedor e Criador: Cauê Shishido\n Assistente de IA: Gemini (Módulo Turbinado)\n====================================\n\n") 
+        }
+        senao se (cmd_upper == "LOGOUT") {
+          escreva("Encerrando a sessão de '", usuario_logado, "'...\n") 
+          u.aguarde(1000) 
+          retorne 1 
+        }
+        senao se (cmd_upper == "REINICIAR") {
+          escreva("Preparando para reiniciar o sistema...\n") 
+          u.aguarde(1000) 
+          retorne 2
+        }
+        senao se (cmd_upper == "SAIR" ou cmd_upper == "DESLIGAR") {
+          escreva("Desligando o PortugOS...\n") 
+          u.aguarde(1000) 
+          limpa() 
+          retorne 0 
+        }
+        senao {
+          se (cmd_upper != "") {
+            escreva("Comando '", cmd_upper, "' desconhecido.\n")
+            escreva("Tente: HELP, APPS, JOGOS, CONFIG, DIR, CLEAR, CREDITOS, LOGOUT, REINICIAR ou DESLIGAR.\n\n")
+          }
         }
       }
     }
@@ -518,193 +567,273 @@ funcao logico tela_boot()
   }
 
   funcao abrir_aplicativos()
-{
-  inteiro opcao_app = 0
-  enquanto (opcao_app != 12) // Alterado para 12 para fechar
   {
-    limpa()
-    escreva("====================================\n")
-    escreva("         APPS DO SISTEMA            \n")
-    escreva("====================================\n")
-    escreva("  1. Bloco de Notas Avançado\n")
-    escreva("  2. Lixeira Geral (Excluir ZIPs/Outros)\n")
-    escreva("  3. PortuZIP (Compactar/Extrair)\n")
-    escreva("  4. Calculadora Super Avançada\n")
-    escreva("  5. Agenda de Contatos\n")
-    escreva("  6. Cofre de Senhas\n")
-    escreva("  7. Cronômetro\n")
-    escreva("  8. Criador de Gráficos ASCII\n")
-    escreva("  9. Visual Shido Codes (IDE)\n")
-    escreva(" 10. Calendário do Sistema\n")
-    escreva(" 11. PortuPoint (Criador de Slides)\n") // NOVA OPÇÃO
-    escreva(" 12. Voltar ao Terminal\n")
-    escreva("====================================\nEscolha uma opção: ")
-    leia(opcao_app)
-
-    escolha(opcao_app) {
-      caso 1: app_bloco_avancado() pare
-      caso 2: app_excluir_arquivo() pare
-      caso 3: app_portuzip() pare
-      caso 4: app_calculadora() pare
-      caso 5: app_agenda() pare
-      caso 6: app_cofre() pare
-      caso 7: app_cronometro() pare
-      caso 8: app_gerador_graficos() pare 
-      caso 9: app_visual_shido_codes() pare 
-      caso 10: app_calendario() pare
-      caso 11: app_slides() pare // CHAMADA DO NOVO APP
-      caso 12: escreva("\nFechando aplicativos...\n") u.aguarde(800) limpa() pare
-      caso contrario: escreva("\nOpção inválida!\n") u.aguarde(1500)
-    }
-  }
-}
-
-funcao app_slides()
-{
-  inteiro op_sld = 0
-  cadeia pausa
-
-  enquanto (op_sld != 4)
-  {
-    limpa()
-    escreva("====================================\n")
-    escreva("    PORTUPOINT - APRESENTAÇÕES      \n")
-    escreva("====================================\n")
-    escreva("  1. Criar Nova Apresentação (.sld)\n")
-    escreva("  2. Modo Apresentação (Assistir)\n")
-    escreva("  3. Excluir Apresentação\n")
-    escreva("  4. Voltar ao Menu\n")
-    escreva("====================================\nEscolha: ")
-    leia(op_sld)
-
-    // --- CRIAR SLIDES ---
-    se (op_sld == 1)
-    {
-      se (total_arquivos < 20) {
-        cadeia nome_apres, conteudo_full = "", texto_slide = ""
-        inteiro num_slides
-        
-        escreva("\nNome da apresentação (sem .sld): ")
-        leia(nome_apres)
-        escreva("Quantos slides terá sua apresentação? ")
-        leia(num_slides)
-
-        para (inteiro s = 1; s <= num_slides; s++) {
-          limpa()
-          escreva("--- EDITANDO SLIDE ", s, " / ", num_slides, " ---\n")
-          escreva("Digite o conteúdo do slide (use apenas uma linha):\n> ")
-          leia(texto_slide)
-          // Usamos o '@' como separador de páginas interno
-          conteudo_full = conteudo_full + texto_slide + "@"
-        }
-
-        nomes_arquivos[total_arquivos] = nome_apres + ".sld"
-        conteudos_arquivos[total_arquivos] = conteudo_full
-        donos_arquivos[total_arquivos] = usuario_logado
-        eh_zip[total_arquivos] = falso
-        total_arquivos++
-        
-        escreva("\n[OK] Apresentação '", nome_apres, ".sld' salva!\n")
-        u.aguarde(1500)
-      } senao {
-        escreva("\n[ERRO] Memória cheia!\n")
-        u.aguarde(1500)
-      }
-    }
-    // --- MODO APRESENTAÇÃO ---
-    senao se (op_sld == 2)
+    inteiro opcao_app = 0
+    enquanto (opcao_app != 14)
     {
       limpa()
-      escreva("--- SELECIONE A APRESENTAÇÃO ---\n")
-      inteiro achou_sld = 0
-      para (inteiro i = 0; i < total_arquivos; i++) {
-        se (donos_arquivos[i] == usuario_logado e txt.posicao_texto(".sld", nomes_arquivos[i], 0) != -1) {
-          escreva(" [", i, "] - ", nomes_arquivos[i], "\n")
-          achou_sld++
-        }
+      escreva("====================================\n")
+      escreva("         APPS DO SISTEMA            \n")
+      escreva("====================================\n")
+      escreva("  1. Bloco de Notas Avançado\n")
+      escreva("  2. Lixeira Geral (Excluir ZIPs/Outros)\n")
+      escreva("  3. PortuZIP (Compactar/Extrair)\n")
+      escreva("  4. Calculadora Super Avançada\n")
+      escreva("  5. Agenda de Contatos\n")
+      escreva("  6. Cofre de Senhas\n")
+      escreva("  7. Cronômetro\n")
+      escreva("  8. Criador de Gráficos ASCII\n")
+      escreva("  9. Visual Shido Codes (IDE)\n")
+      escreva(" 10. Calendário do Sistema\n")
+      escreva(" 11. PortuPoint (Criador de Slides)\n")
+      escreva(" 12. Banco PortugOS Virtual\n")
+      escreva(" 13. Player de Música\n")
+      escreva(" 14. Voltar ao Terminal\n")
+      escreva("====================================\nEscolha uma opção: ")
+      leia(opcao_app)
+
+      escolha(opcao_app) {
+        caso 1: app_bloco_avancado() pare
+        caso 2: app_excluir_arquivo() pare
+        caso 3: app_portuzip() pare
+        caso 4: app_calculadora() pare
+        caso 5: app_agenda() pare
+        caso 6: app_cofre() pare
+        caso 7: app_cronometro() pare
+        caso 8: app_gerador_graficos() pare 
+        caso 9: app_visual_shido_codes() pare 
+        caso 10: app_calendario() pare
+        caso 11: app_slides() pare 
+        caso 12: app_banco() pare
+        caso 13: app_player_musica() pare
+        caso 14: escreva("\nFechando aplicativos...\n") u.aguarde(800) limpa() pare
+        caso contrario: escreva("\nOpção inválida!\n") u.aguarde(1500)
       }
+    }
+  }
 
-      se (achou_sld == 0) {
-        escreva("\nNenhuma apresentação encontrada.\n")
+  funcao app_banco()
+  {
+    inteiro op_banco = 0, meu_id = obter_indice_usuario(usuario_logado)
+    cadeia pausa
+    enquanto (op_banco != 4) {
+      limpa()
+      escreva("====================================\n")
+      escreva("        BANCO PORTUGOS VIRTUAL      \n")
+      escreva("====================================\n")
+      escreva(" SALDO ATUAL: R$ ", mat.arredondar(saldo_banco[meu_id], 2), "\n")
+      escreva("====================================\n")
+      escreva("  1. Depositar Dinheiro Falso\n")
+      escreva("  2. Transferir (PIX) para outro Usuário\n")
+      escreva("  3. Trabalhar como Dev (Ganhar Dinheiro)\n")
+      escreva("  4. Sair do Banco\n")
+      escreva("====================================\nEscolha: ")
+      leia(op_banco)
+
+      se (op_banco == 1) {
+        real valor
+        escreva("\nValor a depositar: R$ ") leia(valor)
+        se (valor > 0) { saldo_banco[meu_id] = saldo_banco[meu_id] + valor escreva("[+] Depósito concluído!\n") }
         u.aguarde(1500)
-      } senao {
-        inteiro id_sld
-        escreva("\nID da apresentação para iniciar: ")
-        leia(id_sld)
+      } senao se (op_banco == 2) {
+        cadeia dest real valor
+        escreva("\nDestinatário (Nome exato do usuário): ") leia(dest)
+        inteiro id_dest = obter_indice_usuario(dest)
+        se (id_dest == -1 ou id_dest == meu_id) { escreva("[X] Usuário inválido.\n") }
+        senao {
+          escreva("Valor do PIX: R$ ") leia(valor)
+          se (valor > 0 e valor <= saldo_banco[meu_id]) {
+            saldo_banco[meu_id] = saldo_banco[meu_id] - valor
+            saldo_banco[id_dest] = saldo_banco[id_dest] + valor
+            escreva("[+] Transferência enviada com sucesso!\n")
+          } senao { escreva("[X] Saldo insuficiente ou valor inválido.\n") }
+        }
+        u.aguarde(1500)
+      } senao se (op_banco == 3) {
+        escreva("\nResolvendo bugs...") u.aguarde(1000)
+        escreva("\nEscrevendo código...") u.aguarde(1000)
+        escreva("\nDeploying...") u.aguarde(1000)
+        real ganho = u.sorteia(100, 800) * 1.0
+        saldo_banco[meu_id] = saldo_banco[meu_id] + ganho
+        escreva("\n[!] O cliente adorou o sistema! Você ganhou R$ ", ganho, "\n")
+        escreva("Pressione ENTER...") leia(pausa)
+      }
+    }
+  }
 
-        se (id_sld >= 0 e id_sld < total_arquivos e donos_arquivos[id_sld] == usuario_logado) {
-          cadeia arquivo_bruto = conteudos_arquivos[id_sld]
-          inteiro total_caracteres = txt.numero_caracteres(arquivo_bruto)
-          cadeia slide_atual = ""
-          inteiro pag = 1
+  funcao app_player_musica()
+  {
+    inteiro op = 0
+    cadeia pausa
+    enquanto (op != 3) {
+      limpa()
+      escreva("====================================\n")
+      escreva("      PORTUMUSIC PLAYER (ASCII)     \n")
+      escreva("====================================\n")
+      escreva("  1. Tocar 'Beethoven - 5ª Sinfonia'\n")
+      escreva("  2. Tocar 'Batidão do Portugol'\n")
+      escreva("  3. Sair\nEscolha: ") leia(op)
 
+      se (op == 1 ou op == 2) {
+        limpa()
+        escreva("Tocando Musica...\n")
+        para (inteiro i = 0; i < 20; i++) {
           limpa()
-          escreva("Iniciando: ", nomes_arquivos[id_sld], "...\n")
-          u.aguarde(1000)
-
-          // Lógica para ler caractere por caractere e limpar a tela no '@'
-          para (inteiro c = 0; c < total_caracteres; c++) {
-            cadeia char = txt.extrair_subtexto(arquivo_bruto, c, c + 1)
-            
-            se (char == "@") {
-              limpa()
-              escreva("==========================================\n")
-              escreva("  PÁGINA: ", pag, "\n")
-              escreva("==========================================\n\n")
-              escreva("  ", slide_atual, "\n\n")
-              escreva("==========================================\n")
-              escreva("Pressione ENTER para o próximo slide...")
-              leia(pausa)
-              slide_atual = ""
-              pag++
-              limpa()
-            } senao {
-              slide_atual = slide_atual + char
-            }
+          escreva("=== PORTUMUSIC PLAYING ===\n\n")
+          para(inteiro b = 0; b < 15; b++) {
+            inteiro altura = u.sorteia(1, 10)
+            para(inteiro a = 0; a < altura; a++) { escreva("|") }
+            escreva(" ")
           }
-          escreva("\n--- Fim da Apresentação ---\n")
+          escreva("\n\n(Simulando espectro de audio)\n")
+          u.aguarde(300)
+        }
+        escreva("\nMúsica finalizada. ENTER para voltar...") leia(pausa)
+      }
+    }
+  }
+
+  funcao app_slides()
+  {
+    inteiro op_sld = 0
+    cadeia pausa
+
+    enquanto (op_sld != 4)
+    {
+      limpa()
+      escreva("====================================\n")
+      escreva("    PORTUPOINT - APRESENTAÇÕES      \n")
+      escreva("====================================\n")
+      escreva("  1. Criar Nova Apresentação (.sld)\n")
+      escreva("  2. Modo Apresentação (Assistir)\n")
+      escreva("  3. Excluir Apresentação\n")
+      escreva("  4. Voltar ao Menu\n")
+      escreva("====================================\nEscolha: ")
+      leia(op_sld)
+
+      se (op_sld == 1)
+      {
+        se (total_arquivos < 20) {
+          cadeia nome_apres, conteudo_full = "", texto_slide = ""
+          inteiro num_slides
+          
+          escreva("\nNome da apresentação (sem .sld): ")
+          leia(nome_apres)
+          escreva("Quantos slides terá sua apresentação? ")
+          leia(num_slides)
+
+          para (inteiro s = 1; s <= num_slides; s++) {
+            limpa()
+            escreva("--- EDITANDO SLIDE ", s, " / ", num_slides, " ---\n")
+            escreva("Digite o conteúdo do slide (use apenas uma linha):\n> ")
+            leia(texto_slide)
+            conteudo_full = conteudo_full + texto_slide + "@"
+          }
+
+          nomes_arquivos[total_arquivos] = nome_apres + ".sld"
+          conteudos_arquivos[total_arquivos] = conteudo_full
+          donos_arquivos[total_arquivos] = usuario_logado
+          eh_zip[total_arquivos] = falso
+          total_arquivos++
+          
+          escreva("\n[OK] Apresentação '", nome_apres, ".sld' salva!\n")
           u.aguarde(1500)
         } senao {
-          escreva("\n[ERRO] ID Inválido!\n")
+          escreva("\n[ERRO] Memória cheia!\n")
           u.aguarde(1500)
         }
       }
-    }
-    // --- EXCLUIR SLIDES ---
-    senao se (op_sld == 3)
-    {
-      limpa()
-      escreva("--- EXCLUIR APRESENTAÇÃO ---\n")
-      inteiro achou_del = 0
-      para (inteiro i = 0; i < total_arquivos; i++) {
-        se (donos_arquivos[i] == usuario_logado e txt.posicao_texto(".sld", nomes_arquivos[i], 0) != -1) {
-          escreva(" [", i, "] - ", nomes_arquivos[i], "\n")
-          achou_del++
+      senao se (op_sld == 2)
+      {
+        limpa()
+        escreva("--- SELECIONE A APRESENTAÇÃO ---\n")
+        inteiro achou_sld = 0
+        para (inteiro i = 0; i < total_arquivos; i++) {
+          se (donos_arquivos[i] == usuario_logado e txt.posicao_texto(".sld", nomes_arquivos[i], 0) != -1) {
+            escreva(" [", i, "] - ", nomes_arquivos[i], "\n")
+            achou_sld++
+          }
+        }
+
+        se (achou_sld == 0) {
+          escreva("\nNenhuma apresentação encontrada.\n")
+          u.aguarde(1500)
+        } senao {
+          inteiro id_sld
+          escreva("\nID da apresentação para iniciar: ")
+          leia(id_sld)
+
+          se (id_sld >= 0 e id_sld < total_arquivos e donos_arquivos[id_sld] == usuario_logado) {
+            cadeia arquivo_bruto = conteudos_arquivos[id_sld]
+            inteiro total_caracteres = txt.numero_caracteres(arquivo_bruto)
+            cadeia slide_atual = ""
+            inteiro pag = 1
+
+            limpa()
+            escreva("Iniciando: ", nomes_arquivos[id_sld], "...\n")
+            u.aguarde(1000)
+
+            para (inteiro c = 0; c < total_caracteres; c++) {
+              cadeia char = txt.extrair_subtexto(arquivo_bruto, c, c + 1)
+              
+              se (char == "@") {
+                limpa()
+                escreva("==========================================\n")
+                escreva("  PÁGINA: ", pag, "\n")
+                escreva("==========================================\n\n")
+                escreva("  ", slide_atual, "\n\n")
+                escreva("==========================================\n")
+                escreva("Pressione ENTER para o próximo slide...")
+                leia(pausa)
+                slide_atual = ""
+                pag++
+                limpa()
+              } senao {
+                slide_atual = slide_atual + char
+              }
+            }
+            escreva("\n--- Fim da Apresentação ---\n")
+            u.aguarde(1500)
+          } senao {
+            escreva("\n[ERRO] ID Inválido!\n")
+            u.aguarde(1500)
+          }
         }
       }
-      
-      se (achou_del > 0) {
-        inteiro id_del
-        escreva("\nID para excluir (ou -1): ")
-        leia(id_del)
-        se (id_del >= 0 e id_del < total_arquivos e donos_arquivos[id_del] == usuario_logado) {
-           para (inteiro j = id_del; j < total_arquivos - 1; j++) {
-             nomes_arquivos[j] = nomes_arquivos[j+1]
-             conteudos_arquivos[j] = conteudos_arquivos[j+1]
-             donos_arquivos[j] = donos_arquivos[j+1]
-           }
-           total_arquivos--
-           escreva("\n[+] Removido com sucesso!\n")
+      senao se (op_sld == 3)
+      {
+        limpa()
+        escreva("--- EXCLUIR APRESENTAÇÃO ---\n")
+        inteiro achou_del = 0
+        para (inteiro i = 0; i < total_arquivos; i++) {
+          se (donos_arquivos[i] == usuario_logado e txt.posicao_texto(".sld", nomes_arquivos[i], 0) != -1) {
+            escreva(" [", i, "] - ", nomes_arquivos[i], "\n")
+            achou_del++
+          }
         }
-      } senao {
-        escreva("Nada para excluir.\n")
+        
+        se (achou_del > 0) {
+          inteiro id_del
+          escreva("\nID para excluir (ou -1): ")
+          leia(id_del)
+          se (id_del >= 0 e id_del < total_arquivos e donos_arquivos[id_del] == usuario_logado) {
+             para (inteiro j = id_del; j < total_arquivos - 1; j++) {
+               nomes_arquivos[j] = nomes_arquivos[j+1]
+               conteudos_arquivos[j] = conteudos_arquivos[j+1]
+               donos_arquivos[j] = donos_arquivos[j+1]
+             }
+             total_arquivos--
+             escreva("\n[+] Removido com sucesso!\n")
+          }
+        } senao {
+          escreva("Nada para excluir.\n")
+        }
+        u.aguarde(1500)
       }
-      u.aguarde(1500)
     }
   }
-}
   
-funcao app_calendario()
+  funcao app_calendario()
   {
     inteiro op_cal = 0
     cadeia pausa
@@ -774,29 +903,24 @@ funcao app_calendario()
         escreva("Pressione ENTER para voltar...")
         leia(pausa)
       }
-      // --- LÓGICA DE ADICIONAR LEMBRETE CORRIGIDA ---
       senao se (op_cal == 3)
       {
         se (total_lembretes < 20) 
         {
           inteiro m = 0, d = 0
           
-          // --- VALIDAÇÃO DO MÊS ---
           faca {
             limpa()
             escreva("\n[ NOVO LEMBRETE ]\n")
-            // Se m for diferente de 0, é porque ele já digitou um número inválido antes
             se (m != 0) { escreva(" -> Mês inválido! Tente novamente.\n\n") }
             escreva("Qual o mês? (1 a 12): ")
             leia(m)
           } enquanto (m < 1 ou m > 12)
 
-          // --- DEFINE O LIMITE DE DIAS DO MÊS ESCOLHIDO ---
           inteiro max_dias = 31
           se (m == 4 ou m == 6 ou m == 9 ou m == 11) { max_dias = 30 }
           senao se (m == 2) { max_dias = 29 } 
 
-          // --- VALIDAÇÃO DO DIA ---
           faca {
             limpa()
             escreva("\n[ NOVO LEMBRETE ]\n")
@@ -810,7 +934,6 @@ funcao app_calendario()
           lembretes_meses[total_lembretes] = m
           lembretes_dias[total_lembretes] = d
 
-          // --- DIGITAR O AVISO ---
           limpa()
           escreva("\n[ NOVO LEMBRETE ]\n")
           escreva("Data escolhida: ")
@@ -906,9 +1029,7 @@ funcao app_calendario()
     }
   }
 
-  // === VISUAL SHIDO CODES (IDE) APRIMORADO ===
-
-funcao app_visual_shido_codes()
+  funcao app_visual_shido_codes()
   {
     inteiro op_ide = 0
     cadeia pausa
@@ -1057,29 +1178,23 @@ funcao app_visual_shido_codes()
               
               escreva("\n================ TERMINAL VIRTUAL ================\n")
               
-              // --- NOVA LÓGICA DE EXTRAÇÃO DO ESCREVA ---
               inteiro p_escreva = txt.posicao_texto("escreva", cod, 0)
               logico imprimiu_algo = falso
 
               enquanto (p_escreva != -1)
               {
-                // Acha a primeira aspa depois da palavra escreva
                 inteiro p_aspa1 = txt.posicao_texto("\"", cod, p_escreva)
                 se (p_aspa1 != -1)
                 {
-                  // Acha a segunda aspa que fecha o texto
                   inteiro p_aspa2 = txt.posicao_texto("\"", cod, p_aspa1 + 1)
                   se (p_aspa2 != -1)
                   {
-                    // Recorta o texto exato que está no meio das aspas
                     cadeia texto_dentro = txt.extrair_subtexto(cod, p_aspa1 + 1, p_aspa2)
                     escreva(texto_dentro, "\n")
                     imprimiu_algo = verdadeiro
-                    
-                    // Procura o próximo comando escreva a partir da aspa 2
                     p_escreva = txt.posicao_texto("escreva", cod, p_aspa2 + 1)
                   }
-                  senao { p_escreva = -1 } // Sai se houver erro de aspas
+                  senao { p_escreva = -1 }
                 }
                 senao { p_escreva = -1 }
               }
@@ -1120,8 +1235,6 @@ funcao app_visual_shido_codes()
       }
     }
   }
-
-  // === RESTO DOS APLICATIVOS (INTACTOS DO CÓDIGO ANTERIOR) ===
 
   funcao app_gerador_graficos()
   {
@@ -1210,18 +1323,11 @@ funcao app_visual_shido_codes()
            real y = 0.0
            logico valor_definido = verdadeiro
 
-           se (op == 2) { 
-              y = (a * x) + b 
-           }
-           senao se (op == 3) { 
-              y = (a * (x * x)) + (b * x) + c 
-           }
+           se (op == 2) { y = (a * x) + b }
+           senao se (op == 3) { y = (a * (x * x)) + (b * x) + c }
            senao se (op == 4) {
-              se (x <= 0) {
-                 valor_definido = falso 
-              } senao {
-                 y = a * mat.logaritmo(x * 1.0, b)
-              }
+              se (x <= 0) { valor_definido = falso } 
+              senao { y = a * mat.logaritmo(x * 1.0, b) }
            }
 
            cadeia rotulo_x = "X=" + x
@@ -1242,24 +1348,17 @@ funcao app_visual_shido_codes()
               se (coluna_plot > 40) { coluna_plot = 40 } 
 
               para (inteiro espaco = 0; espaco <= 40; espaco++) {
-                 se (espaco == coluna_plot) {
-                    escreva("█") 
-                 } senao se (espaco == centro_y) {
-                    escreva("|") 
-                 } senao se (espaco % 10 == 0) {
-                    escreva(".") 
-                 } senao {
-                    escreva(" ")
-                 }
+                 se (espaco == coluna_plot) { escreva("█") } 
+                 senao se (espaco == centro_y) { escreva("|") } 
+                 senao se (espaco % 10 == 0) { escreva(".") } 
+                 senao { escreva(" ") }
               }
               escreva("  [Y = ", mat.arredondar(y, 2), "]\n")
            }
         }
         escreva("\nGráfico Concluído! Pressione ENTER para voltar...") leia(pausa)
       }
-      senao se (op != 5) {
-        escreva("\nOpção inválida!\n") u.aguarde(1000)
-      }
+      senao se (op != 5) { escreva("\nOpção inválida!\n") u.aguarde(1000) }
     }
   }
 
@@ -1282,7 +1381,6 @@ funcao app_visual_shido_codes()
       escreva("Escolha: ") leia(op)
 
       se (op >= 1 e op <= 13) {
-        
         se (op == 6 ou op == 11 ou op == 12 ou op == 13) { 
           escreva("Digite o número: ") leia(n1)
           n2 = 0.0 
@@ -1298,69 +1396,31 @@ funcao app_visual_shido_codes()
         }
 
         escolha (op) {
-          caso 1: 
-            res = n1 + n2 
-            escreva("\nResultado: ", n1, " + ", n2, " = ", res, "\n") 
-          pare
-          caso 2: 
-            res = n1 - n2 
-            escreva("\nResultado: ", n1, " - ", n2, " = ", res, "\n") 
-          pare
-          caso 3: 
-            res = n1 * n2 
-            escreva("\nResultado: ", n1, " * ", n2, " = ", res, "\n") 
-          pare
+          caso 1: res = n1 + n2 escreva("\nResultado: ", n1, " + ", n2, " = ", res, "\n") pare
+          caso 2: res = n1 - n2 escreva("\nResultado: ", n1, " - ", n2, " = ", res, "\n") pare
+          caso 3: res = n1 * n2 escreva("\nResultado: ", n1, " * ", n2, " = ", res, "\n") pare
           caso 4: 
             se (n2 == 0) { escreva("\n[ERRO] Impossível dividir por zero!\n") }
-            senao { res = n1 / n2 escreva("\nResultado: ", n1, " / ", n2, " = ", res, "\n") }
-          pare
-          caso 5: 
-            res = mat.potencia(n1, n2) 
-            escreva("\nResultado: ", n1, " elevado a ", n2, " = ", res, "\n") 
-          pare
+            senao { res = n1 / n2 escreva("\nResultado: ", n1, " / ", n2, " = ", res, "\n") } pare
+          caso 5: res = mat.potencia(n1, n2) escreva("\nResultado: ", n1, " elevado a ", n2, " = ", res, "\n") pare
           caso 6: 
             se (n1 < 0) { escreva("\n[ERRO] Raiz quadrada de número negativo não existe nos reais!\n") }
-            senao { res = mat.raiz(n1, 2.0) escreva("\nResultado: Raiz de ", n1, " = ", res, "\n") }
-          pare
-          caso 7:
-            res = (n1 * n2) / 100.0
-            escreva("\nResultado: ", n1, "% de ", n2, " = ", res, "\n")
-          pare
-          caso 8:
-            res = mat.maior_numero(n1, n2)
-            escreva("\nResultado: O maior número entre ", n1, " e ", n2, " é ", res, "\n")
-          pare
-          caso 9:
-            res = mat.menor_numero(n1, n2)
-            escreva("\nResultado: O menor número entre ", n1, " e ", n2, " é ", res, "\n")
-          pare
+            senao { res = mat.raiz(n1, 2.0) escreva("\nResultado: Raiz de ", n1, " = ", res, "\n") } pare
+          caso 7: res = (n1 * n2) / 100.0 escreva("\nResultado: ", n1, "% de ", n2, " = ", res, "\n") pare
+          caso 8: res = mat.maior_numero(n1, n2) escreva("\nResultado: O maior número entre ", n1, " e ", n2, " é ", res, "\n") pare
+          caso 9: res = mat.menor_numero(n1, n2) escreva("\nResultado: O menor número entre ", n1, " e ", n2, " é ", res, "\n") pare
           caso 10:
-            se (n1 <= 0 ou n2 <= 0 ou n2 == 1) {
-              escreva("\n[ERRO] Valores inválidos para logaritmo!\n")
-            } senao {
-              res = mat.logaritmo(n1, n2)
-              escreva("\nResultado: Logaritmo de ", n1, " na base ", n2, " = ", res, "\n")
-            }
-          pare
-          caso 11:
-            res = mat.arredondar(n1, 0)
-            escreva("\nResultado: ", n1, " arredondado para o inteiro mais próximo é ", res, "\n")
-          pare
-          caso 12:
-            res = mat.valor_absoluto(n1)
-            escreva("\nResultado: O valor absoluto (módulo) de ", n1, " é ", res, "\n")
-          pare
+            se (n1 <= 0 ou n2 <= 0 ou n2 == 1) { escreva("\n[ERRO] Valores inválidos para logaritmo!\n") } 
+            senao { res = mat.logaritmo(n1, n2) escreva("\nResultado: Logaritmo de ", n1, " na base ", n2, " = ", res, "\n") } pare
+          caso 11: res = mat.arredondar(n1, 0) escreva("\nResultado: ", n1, " arredondado para o inteiro mais próximo é ", res, "\n") pare
+          caso 12: res = mat.valor_absoluto(n1) escreva("\nResultado: O valor absoluto de ", n1, " é ", res, "\n") pare
           caso 13:
             se (n1 < 0 ou n1 != mat.arredondar(n1, 0)) {
-              escreva("\n[ERRO] O fatorial é calculado apenas para números inteiros positivos!\n")
+              escreva("\n[ERRO] O fatorial é calculated apenas para inteiros positivos!\n")
             } senao {
-              real fat = 1.0
-              para (inteiro i = 1; i <= n1; i++) {
-                fat = fat * i
-              }
+              real fat = 1.0 para (inteiro i = 1; i <= n1; i++) { fat = fat * i }
               escreva("\nResultado: O fatorial de ", n1, "! é ", fat, "\n")
-            }
-          pare
+            } pare
         }
         escreva("\nPressione ENTER para continuar...") leia(pausa)
       } senao se (op != 14) { escreva("\nOpção inválida!\n") u.aguarde(1000) }
@@ -1710,7 +1770,6 @@ funcao app_visual_shido_codes()
           escreva("\nDigite o ID [ ] do arquivo para excluir (ou -1 para cancelar): ")
           leia(id_del)
           se (id_del >= 0 e id_del < total_arquivos e donos_arquivos[id_del] == usuario_logado) {
-            // Lógica de excluir (arrastar vetor pra esquerda para fechar o "buraco")
             para (inteiro j = id_del; j < total_arquivos - 1; j++) {
               nomes_arquivos[j] = nomes_arquivos[j+1]
               conteudos_arquivos[j] = conteudos_arquivos[j+1]
@@ -1719,7 +1778,6 @@ funcao app_visual_shido_codes()
               senhas_arquivos[j] = senhas_arquivos[j+1]
             }
             
-            // Limpa o último slot duplicado na memória
             nomes_arquivos[total_arquivos - 1] = ""
             conteudos_arquivos[total_arquivos - 1] = ""
             donos_arquivos[total_arquivos - 1] = ""
@@ -1790,11 +1848,8 @@ funcao app_visual_shido_codes()
             inteiro op leia(op)
             cadeia novo_texto escreva("\nDigite o novo texto:\n> ") leia(novo_texto)
             
-            se (op == 1) { 
-              conteudos_arquivos[i] = novo_texto 
-            } senao { 
-              conteudos_arquivos[i] = conteudos_arquivos[i] + " " + novo_texto 
-            }
+            se (op == 1) { conteudos_arquivos[i] = novo_texto } 
+            senao { conteudos_arquivos[i] = conteudos_arquivos[i] + " " + novo_texto }
             escreva("\n[!] Arquivo atualizado com sucesso!\n")
          }
          pare
@@ -1817,11 +1872,8 @@ funcao app_visual_shido_codes()
       se (donos_arquivos[i] == usuario_logado e nomes_arquivos[i] == busca) {
          achou = verdadeiro
          
-         se (eh_zip[i]) {
-            escreva("Tem certeza que deseja apagar o compactado '", nomes_arquivos[i], ".ZIP'? (S/N): ")
-         } senao {
-            escreva("Tem certeza que deseja apagar '", nomes_arquivos[i], ".TXT'? (S/N): ")
-         }
+         se (eh_zip[i]) { escreva("Tem certeza que deseja apagar o compactado '", nomes_arquivos[i], ".ZIP'? (S/N): ") } 
+         senao { escreva("Tem certeza que deseja apagar '", nomes_arquivos[i], ".TXT'? (S/N): ") }
          
          leia(confirmacao)
          
@@ -1835,9 +1887,7 @@ funcao app_visual_shido_codes()
            }
            total_arquivos-- 
            escreva("\n[!] Arquivo excluído com sucesso. Espaço liberado!\n")
-         } senao {
-           escreva("\n[!] Exclusão cancelada.\n")
-         }
+         } senao { escreva("\n[!] Exclusão cancelada.\n") }
          pare
       }
     }
@@ -1845,7 +1895,7 @@ funcao app_visual_shido_codes()
     u.aguarde(2500)
   }
 
-funcao app_portuzip()
+  funcao app_portuzip()
   {
     inteiro op_zip = 0
     cadeia pausa
@@ -1865,7 +1915,6 @@ funcao app_portuzip()
       escreva("====================================\nEscolha: ")
       leia(op_zip)
 
-      // --- OPÇÃO 1: COMPACTAR CÓDIGOS ---
       se (op_zip == 1)
       {
         limpa()
@@ -1892,9 +1941,7 @@ funcao app_portuzip()
                 selecionados[qtd_sel] = id_sel
                 qtd_sel++
                 escreva(" -> Arquivo adicionado ao pacote!\n")
-              } senao {
-                escreva(" -> [ERRO] ID inválido, não existe ou não é um código!\n")
-              }
+              } senao { escreva(" -> [ERRO] ID inválido, não existe ou não é um código!\n") }
             }
           }
 
@@ -1927,7 +1974,6 @@ funcao app_portuzip()
           }
         }
       }
-      // --- OPÇÃO 2: COMPACTAR BLOCO DE NOTAS ---
       senao se (op_zip == 2) 
       {
         limpa()
@@ -1954,9 +2000,7 @@ funcao app_portuzip()
                 selecionados_txt[qtd_sel_txt] = id_sel_txt
                 qtd_sel_txt++
                 escreva(" -> Arquivo de texto adicionado ao pacote!\n")
-              } senao {
-                escreva(" -> [ERRO] ID inválido!\n")
-              }
+              } senao { escreva(" -> [ERRO] ID inválido!\n") }
             }
           }
 
@@ -1989,7 +2033,6 @@ funcao app_portuzip()
           }
         }
       }
-      // --- OPÇÃO 3: COMPACTAR AGENDA ---
       senao se (op_zip == 3)
       {
         limpa()
@@ -2023,12 +2066,9 @@ funcao app_portuzip()
           total_arquivos++
 
           escreva("\n[OK] Backup de ", contatos_salvos, " contatos salvo!\n")
-        } senao {
-          escreva("\n[ERRO] Sua agenda está vazia! Nada foi salvo.\n")
-        }
+        } senao { escreva("\n[ERRO] Sua agenda está vazia! Nada foi salvo.\n") }
         u.aguarde(2000)
       }
-      // --- OPÇÃO 4: LER ARQUIVOS ZIPADOS ---
       senao se (op_zip == 4)
       {
         limpa()
@@ -2082,7 +2122,6 @@ funcao app_portuzip()
           }
         }
       }
-      // --- OPÇÃO 5: EXCLUIR ZIP ---
       senao se (op_zip == 5)
       {
         limpa()
@@ -2120,7 +2159,6 @@ funcao app_portuzip()
               }
 
               se (pode_excluir) {
-                // Arrasta os arquivos pra esquerda pra fechar o buraco
                 para (inteiro j = id_del; j < total_arquivos - 1; j++) {
                   nomes_arquivos[j] = nomes_arquivos[j+1]
                   conteudos_arquivos[j] = conteudos_arquivos[j+1]
@@ -2129,7 +2167,6 @@ funcao app_portuzip()
                   senhas_arquivos[j] = senhas_arquivos[j+1]
                 }
                 
-                // Limpa o ultimo registro duplicado
                 total_arquivos--
                 nomes_arquivos[total_arquivos] = ""
                 conteudos_arquivos[total_arquivos] = ""
@@ -2147,15 +2184,9 @@ funcao app_portuzip()
           }
         }
       }
-      senao se (op_zip != 6)
-      {
-        escreva("\nOpção Inválida!\n")
-        u.aguarde(1500)
-      }
+      senao se (op_zip != 6) { escreva("\nOpção Inválida!\n") u.aguarde(1500) }
     }
   }
-
-  // --- MÓDULO DE CONFIGURAÇÕES E SISTEMA ---
 
   funcao inteiro abrir_configuracoes()
   {
@@ -2224,7 +2255,7 @@ funcao app_portuzip()
           u.aguarde(2500) pare
 
         caso 4:
-          escreva("\n--- INFORMAÇÕES ---\nMemória RAM: 1024 KB\nProcessador: CPU PortuCPU V1\nBanco de Usuários: ", total_usuarios, "/10\nArquivos Salvos: ", total_arquivos, "/20\nPerguntas no Quiz: ", total_bd_quiz, "/200\nWi-Fi: ") se (wifi_conectado) { escreva("Conectado (", rede_atual, ")\n") } senao { escreva("Desconectado\n") }
+          escreva("\n--- INFORMAÇÕES ---\nMemória RAM: 4096 KB\nProcessador: CPU PortuCPU V2 Turbo\nBanco de Usuários: ", total_usuarios, "/10\nArquivos Salvos: ", total_arquivos, "/20\nPerguntas no Quiz: ", total_bd_quiz, "/200\nWi-Fi: ") se (wifi_conectado) { escreva("Conectado (", rede_atual, ")\n") } senao { escreva("Desconectado\n") }
           escreva("-------------------\nPressione ENTER para continuar...") leia(pausa) pare
           
         caso 5: menu_wifi() pare
@@ -2259,323 +2290,350 @@ funcao app_portuzip()
           escreva("\nPressione ENTER para voltar...") leia(pausa) pare
 
         caso 2:
-          escreva("\n--- CONECTAR ---\nDigite o nome exato da rede: ") cadeia nome_rede leia(nome_rede)
-          logico rede_encontrada = falso inteiro indice_rede = -1
+          escreva("\n--- CONECTAR ---\nDigite o nome exato da rede: ") 
+          cadeia nome_rede 
+          leia(nome_rede)
+          logico rede_encontrada = falso
 
-          para(inteiro i = 0; i < 4; i++) {
-            se (txt.caixa_alta(nome_rede) == txt.caixa_alta(redes_disponiveis[i])) { rede_encontrada = verdadeiro nome_rede = redes_disponiveis[i] indice_rede = i pare }
+          para (inteiro i = 0; i < 4; i++) {
+            se (txt.caixa_alta(redes_disponiveis[i]) == txt.caixa_alta(nome_rede)) {
+              rede_encontrada = verdadeiro
+              se (senhas_wifi[i] != "") {
+                escreva("Digite a senha do Wi-Fi: ")
+                cadeia s_wifi
+                leia(s_wifi)
+                se (s_wifi == senhas_wifi[i]) {
+                  wifi_conectado = verdadeiro
+                  rede_atual = redes_disponiveis[i]
+                  escreva("\n[!] Conectado com sucesso a '", rede_atual, "'!\n")
+                } senao {
+                  escreva("\n[X] Senha incorreta!\n")
+                }
+              } senao {
+                wifi_conectado = verdadeiro
+                rede_atual = redes_disponiveis[i]
+                escreva("\n[!] Conectado com sucesso a '", rede_atual, "'!\n")
+              }
+              pare
+            }
           }
-
-          se (rede_encontrada) {
-            logico senha_correta = falso cadeia senha_digitada = ""
-
-            se (senhas_wifi[indice_rede] == "") {
-               escreva("\nRede aberta detectada! Conectando sem senha...\n") senha_correta = verdadeiro
-            } senao {
-               escreva("Digite a senha para '", nome_rede, "': ") leia(senha_digitada)
-               se (senha_digitada == senhas_wifi[indice_rede]) { senha_correta = verdadeiro } senao { escreva("\n[X] Falha: Senha incorreta!\n") }
-            }
-
-            se (senha_correta) {
-              escreva("\nAutenticando...\n") u.aguarde(1500)
-              escreva("Obtendo endereço IP...\n") u.aguarde(1500)
-              wifi_conectado = verdadeiro rede_atual = nome_rede
-              escreva("\n[!] Conectado com sucesso à rede ", rede_atual, "!\n")
-            }
-          } senao { escreva("\n[X] Rede '", nome_rede, "' não encontrada!\n") }
-          u.aguarde(2500) pare
+          se (nao rede_encontrada) {
+            escreva("\n[X] Rede não encontrada.\n")
+          }
+          u.aguarde(2000)
+          pare
 
         caso 3:
           escreva("\n--- DIAGNÓSTICO DE REDE ---\n")
           se (wifi_conectado) {
-            escreva("Disparando contra 8.8.8.8 com 32 bytes de dados:\n\n") u.aguarde(1000)
-            escreva("Resposta de 8.8.8.8: bytes=32 tempo=", u.sorteia(10, 45), "ms\n") u.aguarde(800)
-            escreva("Resposta de 8.8.8.8: bytes=32 tempo=", u.sorteia(10, 45), "ms\n") u.aguarde(800)
-            escreva("Resposta de 8.8.8.8: bytes=32 tempo=", u.sorteia(10, 45), "ms\n\n[!] Conexão com a Internet operando perfeitamente.\n")
-          } senao { escreva("[X] Erro: Desconectado.\n") }
-          escreva("\nPressione ENTER para voltar...") leia(pausa) pare
+            escreva("Status: CONECTADO\n")
+            escreva("Rede Atual: ", rede_atual, "\n")
+            escreva("Endereço IP: 192.168.", u.sorteia(1, 254), ".", u.sorteia(1, 254), "\n")
+            escreva("Ping: ", u.sorteia(5, 45), " ms\n")
+            escreva("Sinal: Excelente\n")
+          } senao {
+            escreva("Status: DESCONECTADO\n")
+            escreva("Nenhuma interface de rede ativa.\n")
+          }
+          escreva("\nPressione ENTER para continuar...")
+          leia(pausa)
+          pare
 
         caso 4:
           se (wifi_conectado) {
-            escreva("\nDesconectando...\n") u.aguarde(1000) wifi_conectado = falso rede_atual = "" escreva("[!] Desconectado.\n")
-          } senao { escreva("\n[!] Você já está desconectado.\n") }
-          u.aguarde(2000) pare
+            escreva("\nDesconectando de '", rede_atual, "'...\n")
+            wifi_conectado = falso
+            rede_atual = ""
+            u.aguarde(1500)
+            escreva("[!] Desconectado com sucesso.\n")
+          } senao {
+            escreva("\nVocê já está desconectado.\n")
+          }
+          u.aguarde(1500)
+          pare
 
-        caso 5: escreva("\nVoltando...\n") u.aguarde(500) pare
-        caso contrario: escreva("\nOpção inválida!\n") u.aguarde(1500)
+        caso 5:
+          escreva("\nVoltando às configurações...\n")
+          u.aguarde(800)
+          pare
+
+        caso contrario:
+          escreva("\nOpção inválida!\n")
+          u.aguarde(1500)
       }
     }
   }
 
-  // --- MÓDULO DE JOGOS COMPLETO ---
-
+  // --- MÓDULO DE JOGOS ---
   funcao abrir_jogos()
   {
-    inteiro opcao_jogo = 0
-
-    enquanto (opcao_jogo != 7) 
+    inteiro op_jogo = 0
+    enquanto (op_jogo != 6)
     {
       limpa()
-      escreva("====================================\n       FLIPERAMA PORTUGOS           \n====================================\n")
-      escreva(" 1. Jogo da Adivinhação\n 2. Par ou Ímpar vs Computador\n 3. Jogo da Velha (2 Jogadores)\n 4. Jogo da Forca\n 5. Jokenpô (Pedra, Papel, Tesoura)\n 6. Quiz de Informática (Avançado)\n 7. Sair dos Jogos\n====================================\nEscolha uma opção: ")
-      leia(opcao_jogo)
+      escreva("====================================\n")
+      escreva("       FLIPERAMA PORTUGOS           \n")
+      escreva("====================================\n")
+      escreva("  1. Jogo da Forca\n")
+      escreva("  2. Jogo da Velha\n")
+      escreva("  3. Par ou Ímpar\n")
+      escreva("  4. Jogo de Adivinhação\n")
+      escreva("  5. Quiz de TI\n")
+      escreva("  6. Voltar ao Terminal\n")
+      escreva("====================================\nEscolha: ")
+      leia(op_jogo)
 
-      escolha (opcao_jogo) {
-        caso 1: jogo_adivinhacao() pare
-        caso 2: jogo_par_impar() pare
-        caso 3: jogo_da_velha() pare
-        caso 4: jogo_da_forca() pare 
-        caso 5: jogo_jokenpo() pare
-        caso 6: jogo_quiz_avancado() pare
-        caso 7: escreva("\nFechando...\n") u.aguarde(800) limpa() pare
+      escolha(op_jogo) {
+        caso 1: jogo_forca() pare
+        caso 2: jogo_velha() pare
+        caso 3: jogo_par_impar() pare
+        caso 4: jogo_adivinhacao() pare
+        caso 5: jogo_quiz() pare
+        caso 6: escreva("\nSaindo do fliperama...\n") u.aguarde(800) limpa() pare
         caso contrario: escreva("\nOpção inválida!\n") u.aguarde(1500)
       }
     }
   }
 
-  funcao jogo_adivinhacao()
+  funcao jogo_forca()
   {
-    inteiro num_secreto = u.sorteia(1, 100), palpite = 0, tentativas = 0
-    cadeia pausa
-    limpa() escreva("--- ADIVINHAÇÃO ---\nO computador pensou num número de 1 a 100.\n\n")
-    enquanto (palpite != num_secreto) {
-      escreva("Palpite: ") leia(palpite) tentativas++
-      se (palpite < num_secreto) { escreva("-> Maior!\n\n") }
-      senao se (palpite > num_secreto) { escreva("-> Menor!\n\n") }
-      senao { escreva("\n[!] PARABÉNS! Você acertou em ", tentativas, " tentativas!\n") }
+    limpa()
+    escreva("=== JOGO DA FORCA ===\n")
+    inteiro idx = u.sorteia(0, 19)
+    cadeia palavra = forca_palavras[idx]
+    inteiro tam = txt.numero_caracteres(palavra)
+    cadeia revelada = ""
+    para (inteiro i = 0; i < tam; i++) { revelada = revelada + "_" }
+
+    inteiro tentativas = 6
+    cadeia letra = "", pausa
+
+    se (cheat_forca) {
+      escreva("[CHEAT DICA] A palavra sorteada é: ", palavra, "\n\n")
     }
-    escreva("\nPressione ENTER para voltar...") leia(pausa)
+
+    enquanto (tentativas > 0 e revelada != palavra) {
+      escreva("Palavra: ")
+      para (inteiro i = 0; i < tam; i++) {
+        escreva(txt.extrair_subtexto(revelada, i, i + 1), " ")
+      }
+      escreva("\nTentativas restantes: ", tentativas, "\n")
+      escreva("Digite uma letra: ")
+      leia(letra)
+      letra = txt.caixa_alta(letra)
+
+      se (txt.numero_caracteres(letra) > 0) {
+        cadeia l = txt.extrair_subtexto(letra, 0, 1)
+        logico acertou = falso
+        cadeia nova_revelada = ""
+
+        para (inteiro i = 0; i < tam; i++) {
+          cadeia char_p = txt.extrair_subtexto(palavra, i, i + 1)
+          cadeia char_r = txt.extrair_subtexto(revelada, i, i + 1)
+
+          se (char_p == l) {
+            nova_revelada = nova_revelada + l
+            acertou = verdadeiro
+          } senao {
+            nova_revelada = nova_revelada + char_r
+          }
+        }
+
+        revelada = nova_revelada
+        se (nao acertou) {
+          tentativas--
+          escreva("Letra incorreta!\n")
+        } senao {
+          escreva("Boa! Letra encontrada.\n")
+        }
+      }
+      u.aguarde(1000)
+      limpa()
+      se (cheat_forca) {
+        escreva("[CHEAT DICA] A palavra sorteada é: ", palavra, "\n\n")
+      }
+    }
+
+    se (revelada == palavra) {
+      escreva("PARABÉNS! Você acertou a palavra: ", palavra, "\n")
+    } senao {
+      escreva("GAME OVER! A palavra era: ", palavra, "\n")
+    }
+    escreva("\nPressione ENTER para continuar...") leia(pausa)
+  }
+
+  funcao jogo_velha()
+  {
+    cadeia tabuleiro[3][3]
+    para (inteiro l = 0; l < 3; l++) {
+      para (inteiro c = 0; c < 3; c++) {
+        tabuleiro[l][c] = " "
+      }
+    }
+
+    cadeia jogador_atual = "X"
+    inteiro jogadas = 0
+    logico venceu = falso
+    cadeia pausa
+
+    enquanto (jogadas < 9 e nao venceu) {
+      limpa()
+      escreva("=== JOGO DA VELHA ===\n\n")
+      escreva("  0   1   2\n")
+      escreva("0 ", tabuleiro[0][0], " | ", tabuleiro[0][1], " | ", tabuleiro[0][2], "\n")
+      escreva(" ---+---+---\n")
+      escreva("1 ", tabuleiro[1][0], " | ", tabuleiro[1][1], " | ", tabuleiro[1][2], "\n")
+      escreva(" ---+---+---\n")
+      escreva("2 ", tabuleiro[2][0], " | ", tabuleiro[2][1], " | ", tabuleiro[2][2], "\n\n")
+
+      inteiro lin, col
+      escreva("Vez do jogador [", jogador_atual, "]\n")
+      escreva("Linha (0 a 2): ") leia(lin)
+      escreva("Coluna (0 a 2): ") leia(col)
+
+      se (lin >= 0 e lin <= 2 e col >= 0 e col <= 2) {
+        se (tabuleiro[lin][col] == " ") {
+          tabuleiro[lin][col] = jogador_atual
+          jogadas++
+
+          para (inteiro i = 0; i < 3; i++) {
+            se (tabuleiro[i][0] == jogador_atual e tabuleiro[i][1] == jogador_atual e tabuleiro[i][2] == jogador_atual) { venceu = verdadeiro }
+            se (tabuleiro[0][i] == jogador_atual e tabuleiro[1][i] == jogador_atual e tabuleiro[2][i] == jogador_atual) { venceu = verdadeiro }
+          }
+          se (tabuleiro[0][0] == jogador_atual e tabuleiro[1][1] == jogador_atual e tabuleiro[2][2] == jogador_atual) { venceu = verdadeiro }
+          se (tabuleiro[0][2] == jogador_atual e tabuleiro[1][1] == jogador_atual e tabuleiro[2][0] == jogador_atual) { venceu = verdadeiro }
+
+          se (nao venceu) {
+            se (jogador_atual == "X") { jogador_atual = "O" } senao { jogador_atual = "X" }
+          }
+        } senao {
+          escreva("Posição já ocupada!\n") u.aguarde(1000)
+        }
+      } senao {
+        escreva("Coordenada inválida!\n") u.aguarde(1000)
+      }
+    }
+
+    limpa()
+    escreva("=== FIM DE JOGO ===\n\n")
+    escreva("  0   1   2\n")
+    escreva("0 ", tabuleiro[0][0], " | ", tabuleiro[0][1], " | ", tabuleiro[0][2], "\n")
+    escreva(" ---+---+---\n")
+    escreva("1 ", tabuleiro[1][0], " | ", tabuleiro[1][1], " | ", tabuleiro[1][2], "\n")
+    escreva(" ---+---+---\n")
+    escreva("2 ", tabuleiro[2][0], " | ", tabuleiro[2][1], " | ", tabuleiro[2][2], "\n\n")
+
+    se (venceu) {
+      escreva("PARABÉNS! O Jogador [", jogador_atual, "] venceu!\n")
+    } senao {
+      escreva("EMPATE! Deu velha.\n")
+    }
+    escreva("\nPressione ENTER para continuar...") leia(pausa)
   }
 
   funcao jogo_par_impar()
   {
-    cadeia escolha_jogador, pausa inteiro num_jogador, num_pc, soma
-    limpa() escreva("--- PAR OU ÍMPAR ---\nVocê quer Par (P) ou Ímpar (I)? ") leia(escolha_jogador)
-    escolha_jogador = txt.caixa_alta(escolha_jogador)
-    se (escolha_jogador == "P" ou escolha_jogador == "I") {
-      escreva("Digite de 0 a 10: ") leia(num_jogador)
-      num_pc = u.sorteia(0, 10) soma = num_jogador + num_pc
-      escreva("\nPC: ", num_pc, " | Total: ", soma, "\n")
-      se (soma % 2 == 0) {
-        escreva("Resultado: PAR!\n")
-        se (escolha_jogador == "P") { escreva(">> Você VENCEU! <<\n") } senao { escreva(">> PC VENCEU! <<\n") }
+    limpa()
+    escreva("=== PAR OU ÍMPAR ===\n")
+    cadeia escolha_j
+    inteiro num_j, num_pc, soma
+    cadeia pausa
+
+    escreva("Escolha PAR (P) ou ÍMPAR (I): ") leia(escolha_j)
+    escolha_j = txt.caixa_alta(escolha_j)
+
+    escreva("Digite seu número (0 a 10): ") leia(num_j)
+    num_pc = u.sorteia(0, 10)
+
+    soma = num_j + num_pc
+    escreva("\nVocê jogou: ", num_j, "\n")
+    escreva("O Computador jogou: ", num_pc, "\n")
+    escreva("Soma: ", soma, " -> ")
+
+    se (soma % 2 == 0) {
+      escreva("PAR!\n")
+      se (escolha_j == "P" ou escolha_j == "PAR") {
+        escreva("[!] Você VENCEU!\n")
       } senao {
-        escreva("Resultado: ÍMPAR!\n")
-        se (escolha_jogador == "I") { escreva(">> Você VENCEU! <<\n") } senao { escreva(">> PC VENCEU! <<\n") }
+        escreva("[X] Você PERDEU!\n")
       }
-    } senao { escreva("\n[!] Inválido.\n") }
-    escreva("\nPressione ENTER para voltar...") leia(pausa)
-  }
-
-  funcao jogo_da_velha()
-  {
-    cadeia tab[3][3] = { {"1","2","3"}, {"4","5","6"}, {"7","8","9"} }
-    inteiro jogadas = 0, linha = 0, coluna = 0, posicao
-    cadeia jogador_atual = "X", vencedor = "", pausa
-    logico jogada_valida
-
-    enquanto (vencedor == "" e jogadas < 9) {
-      limpa()
-      escreva("--- JOGO DA VELHA ---\n\n  ", tab[0][0], " | ", tab[0][1], " | ", tab[0][2], " \n ---|---|---\n  ", tab[1][0], " | ", tab[1][1], " | ", tab[1][2], " \n ---|---|---\n  ", tab[2][0], " | ", tab[2][1], " | ", tab[2][2], " \n\n")
-      escreva("Vez do jogador [ ", jogador_atual, " ]\nEscolha uma posição (1-9): ") leia(posicao)
-
-      jogada_valida = falso
-
-      se (posicao >= 1 e posicao <= 9) {
-        escolha (posicao) {
-          caso 1: linha = 0 coluna = 0 pare
-          caso 2: linha = 0 coluna = 1 pare
-          caso 3: linha = 0 coluna = 2 pare
-          caso 4: linha = 1 coluna = 0 pare
-          caso 5: linha = 1 coluna = 1 pare
-          caso 6: linha = 1 coluna = 2 pare
-          caso 7: linha = 2 coluna = 0 pare
-          caso 8: linha = 2 coluna = 1 pare
-          caso 9: linha = 2 coluna = 2 pare
-        }
-        se (tab[linha][coluna] != "X" e tab[linha][coluna] != "O") { tab[linha][coluna] = jogador_atual jogada_valida = verdadeiro jogadas++ }
-      }
-
-      se (jogada_valida == falso) { escreva("\n[!] Jogada inválida. Tente novamente.\n") u.aguarde(1500) }
-      senao {
-        para (inteiro i = 0; i < 3; i++) { se (tab[i][0] == tab[i][1] e tab[i][1] == tab[i][2]) { vencedor = tab[i][0] } }
-        para (inteiro i = 0; i < 3; i++) { se (tab[0][i] == tab[1][i] e tab[1][i] == tab[2][i]) { vencedor = tab[0][i] } }
-        se (tab[0][0] == tab[1][1] e tab[1][1] == tab[2][2]) { vencedor = tab[0][0] }
-        se (tab[0][2] == tab[1][1] e tab[1][1] == tab[2][0]) { vencedor = tab[0][2] }
-
-        se (jogador_atual == "X") { jogador_atual = "O" } senao { jogador_atual = "X" }
-      }
-    } 
-
-    limpa()
-    escreva("--- RESULTADO DO JOGO DA VELHA ---\n\n  ", tab[0][0], " | ", tab[0][1], " | ", tab[0][2], " \n ---|---|---\n  ", tab[1][0], " | ", tab[1][1], " | ", tab[1][2], " \n ---|---|---\n  ", tab[2][0], " | ", tab[2][1], " | ", tab[2][2], " \n\n")
-    se (vencedor != "") { escreva(">>> Parabéns! O jogador [ ", vencedor, " ] venceu! <<<\n") } senao { escreva(">>> Deu VELHA! O jogo empatou. <<<\n") }
-    escreva("\nPressione ENTER para voltar ao menu de jogos...") leia(pausa)
-  }
-
-  funcao jogo_da_forca()
-  {
-    inteiro indice = u.sorteia(0, 19) 
-    cadeia palavra_secreta = forca_palavras[indice]
-    inteiro tamanho = txt.numero_caracteres(palavra_secreta)
-    
-    cadeia revelado[20]
-    inteiro acertos = 0, erros = 0
-    cadeia letra, pausa
-
-    para (inteiro i = 0; i < tamanho; i++) { revelado[i] = "_" }
-
-    enquanto (erros < 6 e acertos < tamanho)
-    {
-      limpa()
-      escreva("--- JOGO DA FORCA ---\n")
-      
-      se (cheat_forca) {
-        escreva("\n[HACKER DETECTADO] Dica do terminal: A palavra é ", palavra_secreta, "\n\n")
+    } senao {
+      escreva("ÍMPAR!\n")
+      se (escolha_j == "I" ou escolha_j == "IMPAR") {
+        escreva("[!] Você VENCEU!\n")
       } senao {
-        escreva("\n")
+        escreva("[X] Você PERDEU!\n")
+      }
+    }
+    escreva("\nPressione ENTER para continuar...") leia(pausa)
+  }
+
+  funcao jogo_adivinhacao()
+  {
+    limpa()
+    escreva("=== ADIVINHAÇÃO DE NÚMEROS ===\n")
+    inteiro segredo = u.sorteia(1, 100)
+    inteiro palpite = 0, tentativas = 0
+    cadeia pausa
+
+    escreva("Pensei em um número entre 1 e 100. Tente adivinhar!\n\n")
+
+    enquanto (palpite != segredo) {
+      escreva("Seu palpite: ") leia(palpite)
+      tentativas++
+
+      se (palpite < segredo) {
+        escreva("O número secreto é MAIOR!\n\n")
+      } senao se (palpite > segredo) {
+        escreva("O número secreto é MENOR!\n\n")
+      }
+    }
+
+    escreva("\n[!] PARABÉNS! Você acertou o número ", segredo, " em ", tentativas, " tentativas!\n")
+    escreva("\nPressione ENTER para continuar...") leia(pausa)
+  }
+
+  funcao jogo_quiz()
+  {
+    limpa()
+    escreva("=== QUIZ DE TI PORTUGOS ===\n\n")
+    se (total_bd_quiz == 0) {
+      escreva("Nenhuma pergunta no banco de dados.\n")
+      u.aguarde(1500)
+      retorne
+    }
+
+    inteiro pontuacao = 0
+    cadeia pausa
+
+    para (inteiro i = 0; i < total_bd_quiz; i++) {
+      limpa()
+      escreva("Pergunta ", i + 1, "/", total_bd_quiz, ":\n")
+      escreva(quiz_perguntas[i], "\n\n")
+
+      se (cheat_quiz) {
+        escreva("[CHEAT GABARITO: Opção ", quiz_gabarito[i], "]\n\n")
       }
 
-      escreva(" +---+\n |   |\n")
-      se (erros >= 1) { escreva(" |   O\n") } senao { escreva(" |\n") }
-      se (erros == 2) { escreva(" |   |\n") } senao se (erros == 3) { escreva(" |  /|\n") } senao se (erros >= 4) { escreva(" |  /|\\\n") } senao { escreva(" |\n") }
-      se (erros == 5) { escreva(" |  /\n") } senao se (erros >= 6) { escreva(" |  / \\\n") } senao { escreva(" |\n") }
-      escreva(" |\n=========\n\nPalavra: ")
+      escreva(quiz_opcoes[i][0], "\n")
+      escreva(quiz_opcoes[i][1], "\n")
+      escreva(quiz_opcoes[i][2], "\n\n")
 
-      para (inteiro i = 0; i < tamanho; i++) { escreva(revelado[i], " ") }
-      escreva("\n\nErros: ", erros, " de 6\nDigite uma letra: ")
-      leia(letra) letra = txt.caixa_alta(letra)
-      
-      se (txt.numero_caracteres(letra) > 0) { letra = txt.extrair_subtexto(letra, 0, 1) }
+      inteiro resp
+      escreva("Sua resposta (1, 2 ou 3): ") leia(resp)
 
-      logico achou_letra = falso
-
-      para (inteiro i = 0; i < tamanho; i++) {
-        cadeia letra_atual = txt.extrair_subtexto(palavra_secreta, i, i + 1)
-        se (letra == letra_atual e revelado[i] == "_") { revelado[i] = letra acertos++ achou_letra = verdadeiro }
+      se (resp == quiz_gabarito[i]) {
+        escreva("\n[+] Resposta Correta!\n")
+        pontuacao++
+      } senao {
+        escreva("\n[X] Errado! A resposta certa era: ", quiz_gabarito[i], "\n")
       }
-      se (achou_letra == falso) { erros++ }
+      u.aguarde(1500)
     }
 
     limpa()
-    escreva("--- FIM DO JOGO ---\n\n")
-    se (acertos == tamanho) { escreva("=================================\nVocê VENCEU! A palavra era: ", palavra_secreta, "\n=================================\n") } 
-    senao { escreva(" +---+\n |   |\n |   O\n |  /|\\\n |  / \\\n |\n=========\n\nVocê PERDEU! A palavra correta era: ", palavra_secreta, "\n") }
-    escreva("\nPressione ENTER para voltar ao menu de jogos...") leia(pausa)
-  }
-
-  funcao jogo_jokenpo()
-  {
-    inteiro esc_j, esc_pc
-    cadeia nomes[3] = {"Pedra", "Papel", "Tesoura"}, pausa
-    limpa() escreva("--- JOKENPÔ ---\n1. Pedra\n2. Papel\n3. Tesoura\nEscolha: ") leia(esc_j)
-    se (esc_j >= 1 e esc_j <= 3) {
-      esc_pc = u.sorteia(1, 3)
-      escreva("\nVocê: ", nomes[esc_j-1], " x PC: ", nomes[esc_pc-1], "\n")
-      se (esc_j == esc_pc) { escreva(">> EMPATE! <<\n") }
-      senao se ((esc_j==1 e esc_pc==3) ou (esc_j==2 e esc_pc==1) ou (esc_j==3 e esc_pc==2)) { escreva(">> VOCÊ VENCEU! <<\n") } 
-      senao { escreva(">> PC VENCEU! <<\n") }
-    } senao { escreva("\n[!] Inválido.\n") }
-    escreva("\nPressione ENTER para voltar...") leia(pausa)
-  }
-
-  funcao add_q(cadeia perg, cadeia op1, cadeia op2, cadeia op3, inteiro gab)
-  {
-    se (total_bd_quiz < 200) {
-      quiz_perguntas[total_bd_quiz] = perg quiz_opcoes[total_bd_quiz][0] = op1 quiz_opcoes[total_bd_quiz][1] = op2 quiz_opcoes[total_bd_quiz][2] = op3 quiz_gabarito[total_bd_quiz] = gab total_bd_quiz++
-    }
-  }
-
-  funcao carregar_banco_quiz()
-  {
-    add_q("O que significa CPU?", "Central Processing Unit", "Computer Personal Unit", "Control Process Unit", 1)
-    add_q("Qual componente armazena dados permanentemente?", "Memória RAM", "Processador", "Disco Rígido (HD/SSD)", 3)
-    add_q("O que faz a placa-mãe?", "Gera energia", "Conecta os componentes", "Resfria o PC", 2)
-    add_q("Qual a principal função da GPU?", "Processar gráficos", "Processar áudio", "Salvar arquivos", 1)
-    add_q("O que significa RAM?", "Random Access Memory", "Read Access Memory", "Run All Memory", 1)
-    add_q("Qual o sistema operacional mais usado em PCs desktop?", "Linux", "Windows", "MacOS", 2)
-    add_q("O que significa a sigla WWW?", "World Wide Web", "World Web Wide", "Web World Wide", 1)
-    add_q("Qual linguagem é muito usada para desenvolvimento web front-end?", "Python", "C++", "JavaScript", 3)
-    add_q("O que é um IP?", "Identificador Pessoal", "Protocolo de Internet", "Interface de Programação", 2)
-    add_q("Para que serve um compilador?", "Traduzir código para linguagem de máquina", "Criar imagens", "Limpar a memória", 1)
-    add_q("O que é o Linux?", "Um navegador", "Um sistema operacional de código aberto", "Um antivírus", 2)
-    add_q("O que é phishing?", "Tipo de memória RAM", "Ataque cibernético enganoso", "Programa de edição de texto", 2)
-    add_q("Qual a unidade básica de informação na computação?", "Byte", "Bit", "Megabyte", 2)
-    add_q("Quantos bits tem 1 Byte?", "8 bits", "16 bits", "4 bits", 1)
-    add_q("Qual protocolo é usado para enviar emails?", "HTTP", "FTP", "SMTP", 3)
-    add_q("O que significa HTML?", "HyperText Markup Language", "HighText Machine Language", "Hyperlink Text Mode Level", 1)
-    add_q("O que é um algoritmo?", "Peça de hardware", "Sequência lógica de instruções", "Erro no sistema", 2)
-    add_q("O que faz a tecla F5 na maioria dos navegadores?", "Fecha a aba", "Atualiza a página", "Abre as configurações", 2)
-    add_q("O que é a nuvem (Cloud Computing)?", "Servidores na internet que armazenam dados", "Sistema de refrigeração do PC", "Programa de clima", 1)
-    add_q("Qual o atalho padrão para COPIAR um arquivo no Windows?", "Ctrl + V", "Ctrl + X", "Ctrl + C", 3)
-    add_q("Qual empresa criou o sistema operacional Android?", "Apple", "Google", "Microsoft", 2)
-    add_q("O que é BIOS?", "Basic Input/Output System", "Binary Internal Operative System", "Base Internet Online Server", 1)
-    add_q("Para que serve o comando PING em redes?", "Baixar arquivos", "Testar a conectividade", "Desligar o PC de outra pessoa", 2)
-    add_q("O que é uma VPN?", "Virtual Private Network", "Vírus de Proteção Nacional", "Visual Processing Node", 1)
-    add_q("Em que ano a World Wide Web (WWW) foi inventada?", "1989", "1995", "2000", 1)
-    add_q("O que significa SQL?", "Structured Question Language", "System Query Level", "Structured Query Language", 3)
-    add_q("Qual formato de arquivo é usado para documentos portáteis?", "TXT", "PDF", "EXE", 2)
-    add_q("O que é um software de código aberto (Open Source)?", "Software pago", "Software com código acessível", "Software de fotos", 2)
-    add_q("O que é um firewall?", "Barreira de segurança de rede", "Programa para acelerar internet", "Placa de vídeo antiga", 1)
-    add_q("Qual dessas NÃO é uma linguagem de programação?", "Python", "Java", "HTML", 3)
-    add_q("O que é um cavalo de troia (Trojan)?", "Processador rápido", "Programa malicioso disfarçado", "Tipo de teclado gamer", 2)
-    add_q("O que é a Dark Web?", "Parte da internet não indexada", "Rede social para góticos", "Tema escuro do Windows", 1)
-    add_q("O que significa a sigla USB?", "Universal Serial Bus", "United System Board", "Unified Storage Base", 1)
-    add_q("Qual a função da fonte de alimentação em um PC?", "Fornecer internet", "Fornecer energia elétrica", "Gerar gráficos", 2)
-    add_q("O que é um SSD?", "Super Speed Disk", "Solid State Drive", "System Storage Data", 2)
-    add_q("Qual a principal diferença entre HDD e SSD?", "SSD usa discos", "SSD é mecânico", "SSD usa memória flash", 3)
-    add_q("O que significa a sigla URL?", "Uniform Resource Locator", "Universal Routing Link", "User Reference Line", 1)
-    add_q("Qual dessas portas é comumente usada para HTTP?", "Porta 80", "Porta 21", "Porta 443", 1)
-    add_q("Qual dessas portas é comumente usada para HTTPS?", "Porta 80", "Porta 21", "Porta 443", 3)
-    add_q("O que faz o comando Ctrl + Z?", "Salva o arquivo", "Desfaz a última ação", "Imprime o documento", 2)
-    add_q("O que é um endereço MAC?", "Identificador físico de rede", "Site da Apple", "Protocolo de e-mail", 1)
-    add_q("O que é overclock?", "Aumentar a velocidade do clock do hardware", "Tela de descanso", "Mudar a hora", 1)
-    add_q("Qual a função do DNS?", "Proteger contra vírus", "Traduzir domínios em IPs", "Acelerar downloads", 2)
-    add_q("O que é um Bug em software?", "Uma falha ou erro no código", "Um recurso novo", "Um tipo de arquivo", 1)
-    add_q("O que é Inteligência Artificial?", "Computador que conserta hardware", "Sistemas que simulam aprendizado", "Programa de edição", 2)
-    add_q("Qual o nome do criador do sistema operacional Linux?", "Bill Gates", "Linus Torvalds", "Steve Jobs", 2)
-    add_q("O que é criptografia?", "Ocultar dados codificando a informação", "Baixar arquivos ilegalmente", "Excluir arquivos", 1)
-    add_q("Qual tecla entra no modo de tela cheia na maioria dos navegadores?", "F11", "F5", "Esc", 1)
-    add_q("O que é um Pixel?", "Menor elemento de uma imagem digital", "Marca de processador", "Um cabo de rede", 1)
-    add_q("Qual a função do comando 'ipconfig' no Windows?", "Limpar a lixeira", "Mostrar configurações de IP", "Formatar o disco C:", 2)
-  }
-
-  funcao jogo_quiz_avancado()
-  {
-    limpa()
-    escreva("--- QUIZ DE INFORMÁTICA AVANÇADO ---\nSerão sorteadas 20 para você.\n")
-    se (cheat_quiz) { escreva("[MODO DEUS ON] Gabaritos visíveis.\n") }
-    escreva("\nPressione ENTER para começar...") cadeia pausa leia(pausa)
-
-    inteiro sorteadas[20], qtd_sorteadas = 0
-
-    enquanto (qtd_sorteadas < 20) {
-      inteiro indice = u.sorteia(0, total_bd_quiz - 1) logico repetido = falso
-      para (inteiro i = 0; i < qtd_sorteadas; i++) { se (sorteadas[i] == indice) { repetido = verdadeiro pare } }
-      se (repetido == falso) { sorteadas[qtd_sorteadas] = indice qtd_sorteadas++ }
-    }
-
-    inteiro pontos = 0, resposta
-
-    para (inteiro i = 0; i < 20; i++)
-    {
-      limpa() inteiro id_pergunta = sorteadas[i]
-
-      escreva("--- PERGUNTA ", i + 1, " DE 20 ---\n\n")
-      escreva(quiz_perguntas[id_pergunta], "\n\n")
-      
-      se (cheat_quiz) { escreva(" [HACK] A resposta certa é a opção: ", quiz_gabarito[id_pergunta], "\n\n") }
-
-      escreva(" [1] ", quiz_opcoes[id_pergunta][0], "\n [2] ", quiz_opcoes[id_pergunta][1], "\n [3] ", quiz_opcoes[id_pergunta][2], "\n\nSua resposta (1, 2 ou 3): ")
-      leia(resposta)
-
-      se (resposta == quiz_gabarito[id_pergunta]) { escreva("\n -> CORRETO! Excelente.\n") pontos++ } senao { escreva("\n -> ERRADO! A resposta certa era a [", quiz_gabarito[id_pergunta], "].\n") }
-      u.aguarde(2000)
-    }
-
-    limpa()
-    escreva("====================================\n             FIM DO QUIZ!           \n====================================\n Você acertou ", pontos, " de 20 perguntas.\n\n")
-    se (pontos == 20) { escreva(" INACREDITÁVEL! Você gabaritou, é um Deus da Informática!\n") } senao se (pontos >= 15) { escreva(" Excelente! Seu conhecimento é muito avançado.\n") } senao se (pontos >= 10) { escreva(" Muito bom! Você manja do assunto.\n") } senao { escreva(" Precisa estudar mais o manual do PortugOS!\n") }
-    escreva("====================================\n\nPressione ENTER para voltar ao menu de jogos...") leia(pausa)
+    escreva("=== RESULTADO DO QUIZ ===\n")
+    escreva("Você acertou ", pontuacao, " de ", total_bd_quiz, " perguntas!\n")
+    escreva("\nPressione ENTER para continuar...") leia(pausa)
   }
 }
